@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { spawn } from 'child_process';
 import path from 'path';
 
-export async function POST(req: Request) {
+export async function POST(req: Request): Promise<NextResponse> {
     try {
         const { skills } = await req.json();
 
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
             );
         }
 
-        return new Promise((resolve) => {
+        return new Promise<NextResponse>((resolve) => {
             console.log('Starting Python process with skills:', skills);
             const skillsString = skills.join(',');
             

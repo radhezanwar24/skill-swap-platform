@@ -1,48 +1,41 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Dependencies
+node_modules/
 
-# dependencies
-/node_modules
+# Next.js
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
 
-# next.js
-/.next/
-/out/
+# Python
+ml_service/venv/
+ml_service/.venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
-# production
-/build
+# Environment files
+.env
+.env.*
+!.env.example
+!env.template
 
-# debug
+# Local tooling
+.vercel/
+.vscode/
+.idea/
+
+# Logs and OS files
+*.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# env files
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-<<<<<<< HEAD
-next-env.d.ts
-
-# API keys and sensitive data
+# Sensitive generated config
 ml_service/config.py
-=======
-<<<<<<< HEAD
-next-env.d.ts
-
-# API keys and sensitive data
-ml_service/config.py
-=======
-<<<<<<< HEAD
-next-env.d.ts
-
-# API keys and sensitive data
-ml_service/config.py
-=======
-next-env.d.ts
->>>>>>> a407ccdf65ad6438b6c83dc3b5136e8bca3b2ff1
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366

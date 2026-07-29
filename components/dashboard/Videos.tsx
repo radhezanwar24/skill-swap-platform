@@ -1,22 +1,33 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Play, Clock, Heart, Share2, MoreVertical } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { useState } from "react";
+import { Play, Clock, Heart, Share2, MoreVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type Video = {
-  id: string
-  title: string
-  thumbnail: string
-  duration: string
-  views: number
-  likes: number
-  instructor: string
-  category: string
-  isLiked: boolean
-}
+  id: string;
+  title: string;
+  thumbnail: string;
+  duration: string;
+  views: number;
+  likes: number;
+  instructor: string;
+  category: string;
+  isLiked: boolean;
+};
 
 export default function Videos() {
   const [videos, setVideos] = useState<Video[]>([
@@ -27,17 +38,9 @@ export default function Videos() {
       duration: "15:30",
       views: 1200,
       likes: 245,
-<<<<<<< HEAD
       instructor: "John Smith",
-=======
-<<<<<<< HEAD
-      instructor: "John Smith",
-=======
-      instructor: "Radhe",
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
       category: "Web Development",
-      isLiked: false
+      isLiked: false,
     },
     {
       id: "2",
@@ -46,17 +49,9 @@ export default function Videos() {
       duration: "23:45",
       views: 850,
       likes: 190,
-<<<<<<< HEAD
       instructor: "Emily Brown",
-=======
-<<<<<<< HEAD
-      instructor: "Emily Brown",
-=======
-      instructor: "Samarth",
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
       category: "React",
-      isLiked: true
+      isLiked: true,
     },
     {
       id: "3",
@@ -65,49 +60,46 @@ export default function Videos() {
       duration: "18:20",
       views: 950,
       likes: 210,
-<<<<<<< HEAD
       instructor: "David Wilson",
-=======
-<<<<<<< HEAD
-      instructor: "David Wilson",
-=======
-      instructor: "Md. Amaan Oruj",
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
       category: "Design",
-      isLiked: false
-    }
-  ])
+      isLiked: false,
+    },
+  ]);
 
   const toggleLike = (videoId: string) => {
-    setVideos(videos.map(video =>
-      video.id === videoId
-        ? { ...video, isLiked: !video.isLiked, likes: video.isLiked ? video.likes - 1 : video.likes + 1 }
-        : video
-    ))
-  }
+    setVideos(
+      videos.map((video) =>
+        video.id === videoId
+          ? {
+              ...video,
+              isLiked: !video.isLiked,
+              likes: video.isLiked ? video.likes - 1 : video.likes + 1,
+            }
+          : video,
+      ),
+    );
+  };
 
   const formatViews = (views: number) => {
-    return views >= 1000 ? `${(views / 1000).toFixed(1)}k` : views
-  }
+    return views >= 1000 ? `${(views / 1000).toFixed(1)}k` : views;
+  };
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Learning Videos</h2>
         <div className="flex gap-4">
-          <Button variant="outline">
-            Filter
-          </Button>
-          <Button>
-            Upload Video
-          </Button>
+          <Button variant="outline">Filter</Button>
+          <Button>Upload Video</Button>
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
-          <Card key={video.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+          <Card
+            key={video.id}
+            className="overflow-hidden hover:shadow-lg transition-shadow"
+          >
             <div className="relative aspect-video">
               <img
                 src={video.thumbnail}
@@ -115,7 +107,11 @@ export default function Videos() {
                 className="object-cover w-full h-full"
               />
               <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
-                <Button variant="secondary" size="icon" className="rounded-full">
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  className="rounded-full"
+                >
                   <Play className="w-6 h-6" />
                 </Button>
               </div>
@@ -123,11 +119,13 @@ export default function Videos() {
                 {video.duration}
               </span>
             </div>
-            
+
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div>
-                  <CardTitle className="text-lg line-clamp-2">{video.title}</CardTitle>
+                  <CardTitle className="text-lg line-clamp-2">
+                    {video.title}
+                  </CardTitle>
                   <CardDescription>{video.instructor}</CardDescription>
                 </div>
                 <DropdownMenu>
@@ -144,7 +142,7 @@ export default function Videos() {
                 </DropdownMenu>
               </div>
             </CardHeader>
-            
+
             <CardContent>
               <div className="flex items-center justify-between text-sm text-muted-foreground">
                 <div className="flex items-center space-x-4">
@@ -158,7 +156,10 @@ export default function Videos() {
                     onClick={() => toggleLike(video.id)}
                     className={video.isLiked ? "text-red-500" : ""}
                   >
-                    <Heart className="w-4 h-4" fill={video.isLiked ? "currentColor" : "none"} />
+                    <Heart
+                      className="w-4 h-4"
+                      fill={video.isLiked ? "currentColor" : "none"}
+                    />
                   </Button>
                 </div>
                 <Button variant="ghost" size="icon">
@@ -170,5 +171,5 @@ export default function Videos() {
         ))}
       </div>
     </div>
-  )
+  );
 }

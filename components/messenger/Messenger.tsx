@@ -1,38 +1,42 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Send, Phone, Video, MoreVertical, Search, Paperclip } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { useAuth } from "@/context/auth-context"
-<<<<<<< HEAD
-=======
-import Link from "next/link"
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
+import { useState } from "react";
+import {
+  Send,
+  Phone,
+  Video,
+  MoreVertical,
+  Search,
+  Paperclip,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useAuth } from "@/context/auth-context";
+import Link from "next/link";
 
 type Message = {
-  id: string
-  content: string
-  sender: string
-  timestamp: string
-  isMe: boolean
-}
+  id: string;
+  content: string;
+  sender: string;
+  timestamp: string;
+  isMe: boolean;
+};
 
 type Chat = {
-  id: string
-  name: string
-  avatar: string
-  lastMessage: string
-  lastMessageTime: string
-  unread: number
-  online: boolean
-}
+  id: string;
+  name: string;
+  avatar: string;
+  lastMessage: string;
+  lastMessageTime: string;
+  unread: number;
+  online: boolean;
+};
 
 export default function Messenger() {
-  const { isAuthenticated } = useAuth()
-  const [selectedChat, setSelectedChat] = useState<string | null>("1")
-  const [message, setMessage] = useState("")
+  const { isAuthenticated } = useAuth();
+  const [selectedChat, setSelectedChat] = useState<string | null>("1");
+  const [message, setMessage] = useState("");
   const [chats, setChats] = useState<Chat[]>([
     {
       id: "1",
@@ -41,7 +45,7 @@ export default function Messenger() {
       lastMessage: "Thanks for the React tips!",
       lastMessageTime: "2m ago",
       unread: 2,
-      online: true
+      online: true,
     },
     {
       id: "2",
@@ -50,58 +54,64 @@ export default function Messenger() {
       lastMessage: "When can we schedule the next session?",
       lastMessageTime: "1h ago",
       unread: 0,
-      online: false
-    }
-  ])
+      online: false,
+    },
+  ]);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
       content: "Hi, I need help with React hooks. Can you explain useEffect?",
       sender: "Krishna Pandey",
       timestamp: "10:30 AM",
-      isMe: false
+      isMe: false,
     },
     {
       id: "2",
-      content: "Of course! The useEffect hook is used for side effects in function components.",
+      content:
+        "Of course! The useEffect hook is used for side effects in function components.",
       sender: "Me",
       timestamp: "10:32 AM",
-      isMe: true
+      isMe: true,
     },
     {
       id: "3",
       content: "Thanks for the React tips!",
       sender: "Krishna Pandey",
       timestamp: "10:35 AM",
-      isMe: false
-    }
-  ])
+      isMe: false,
+    },
+  ]);
 
   if (!isAuthenticated) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[600px] p-4">
         <h2 className="text-2xl font-bold mb-4">Messenger</h2>
-        <p className="text-muted-foreground mb-4">Please log in to access messages</p>
+        <p className="text-muted-foreground mb-4">
+          Please log in to access messages
+        </p>
         <Button>Log In</Button>
       </div>
-    )
+    );
   }
 
   const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!message.trim()) return
+    e.preventDefault();
+    if (!message.trim()) return;
 
     const newMessage: Message = {
       id: Date.now().toString(),
       content: message,
       sender: "Me",
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      isMe: true
-    }
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      isMe: true,
+    };
 
-    setMessages([...messages, newMessage])
-    setMessage("")
-  }
+    setMessages([...messages, newMessage]);
+    setMessage("");
+  };
 
   return (
     <div className="flex h-[800px] border rounded-lg overflow-hidden">
@@ -110,10 +120,7 @@ export default function Messenger() {
         <div className="p-4 border-b">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-            <Input
-              placeholder="Search conversations..."
-              className="pl-10"
-            />
+            <Input placeholder="Search conversations..." className="pl-10" />
           </div>
         </div>
         <ScrollArea className="h-[calc(800px-73px)]">
@@ -166,16 +173,18 @@ export default function Messenger() {
             <div className="p-4 border-b flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <img
-                  src={chats.find(c => c.id === selectedChat)?.avatar}
+                  src={chats.find((c) => c.id === selectedChat)?.avatar}
                   alt="Chat avatar"
                   className="w-10 h-10 rounded-full object-cover"
                 />
                 <div>
                   <h3 className="font-semibold">
-                    {chats.find(c => c.id === selectedChat)?.name}
+                    {chats.find((c) => c.id === selectedChat)?.name}
                   </h3>
                   <span className="text-sm text-muted-foreground">
-                    {chats.find(c => c.id === selectedChat)?.online ? "Online" : "Offline"}
+                    {chats.find((c) => c.id === selectedChat)?.online
+                      ? "Online"
+                      : "Offline"}
                   </span>
                 </div>
               </div>
@@ -218,7 +227,10 @@ export default function Messenger() {
             </ScrollArea>
 
             {/* Message Input */}
-            <form onSubmit={handleSendMessage} className="p-4 border-t flex gap-2">
+            <form
+              onSubmit={handleSendMessage}
+              className="p-4 border-t flex gap-2"
+            >
               <Button variant="ghost" size="icon" type="button">
                 <Paperclip className="w-4 h-4" />
               </Button>
@@ -236,5 +248,5 @@ export default function Messenger() {
         )}
       </div>
     </div>
-  )
+  );
 }

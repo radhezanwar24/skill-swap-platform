@@ -1,30 +1,33 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
-"use client"
+"use client";
 
-import { useState } from "react"
-import { MessageCircle, Star, Clock, MapPin, Users, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
+import { useState } from "react";
+import {
+  MessageCircle,
+  Star,
+  Clock,
+  MapPin,
+  Users,
+  Search,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 type Match = {
-  id: string
-  name: string
-  image: string
-  skills: string[]
-  rating: number
-  location: string
-  availability: string
-  matchPercentage: number
-  lastActive: string
-  students: number
-  status: "pending" | "accepted" | "completed"
-}
+  id: string;
+  name: string;
+  image: string;
+  skills: string[];
+  rating: number;
+  location: string;
+  availability: string;
+  matchPercentage: number;
+  lastActive: string;
+  students: number;
+  status: "pending" | "accepted" | "completed";
+};
 
 const SAMPLE_MATCHES: Match[] = [
   {
@@ -38,7 +41,7 @@ const SAMPLE_MATCHES: Match[] = [
     matchPercentage: 95,
     lastActive: "2 hours ago",
     students: 456,
-    status: "pending"
+    status: "pending",
   },
   {
     id: "2",
@@ -51,7 +54,7 @@ const SAMPLE_MATCHES: Match[] = [
     matchPercentage: 92,
     lastActive: "Just now",
     students: 789,
-    status: "accepted"
+    status: "accepted",
   },
   {
     id: "3",
@@ -64,7 +67,7 @@ const SAMPLE_MATCHES: Match[] = [
     matchPercentage: 88,
     lastActive: "1 day ago",
     students: 623,
-    status: "completed"
+    status: "completed",
   },
   {
     id: "4",
@@ -77,7 +80,7 @@ const SAMPLE_MATCHES: Match[] = [
     matchPercentage: 91,
     lastActive: "3 hours ago",
     students: 892,
-    status: "pending"
+    status: "pending",
   },
   {
     id: "5",
@@ -90,41 +93,56 @@ const SAMPLE_MATCHES: Match[] = [
     matchPercentage: 87,
     lastActive: "5 hours ago",
     students: 345,
-    status: "accepted"
-  }
-]
+    status: "accepted",
+  },
+];
 
 const getStatusColor = (status: Match["status"]) => {
   switch (status) {
     case "pending":
-      return "bg-yellow-100 text-yellow-800"
+      return "bg-yellow-100 text-yellow-800";
     case "accepted":
-      return "bg-green-100 text-green-800"
+      return "bg-green-100 text-green-800";
     case "completed":
-      return "bg-blue-100 text-blue-800"
+      return "bg-blue-100 text-blue-800";
     default:
-      return "bg-gray-100 text-gray-800"
+      return "bg-gray-100 text-gray-800";
   }
-}
+};
 
 export default function Matches() {
-  const [activeTab, setActiveTab] = useState<Match["status"] | "all">("all")
-  const [searchQuery, setSearchQuery] = useState("")
+  const [activeTab, setActiveTab] = useState<Match["status"] | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filteredMatches = SAMPLE_MATCHES.filter((match) => {
-    const matchesStatus = activeTab === "all" || match.status === activeTab
-    const matchesSearch = match.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      match.skills.some(skill => skill.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      match.location.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesStatus && matchesSearch
-  })
+    const matchesStatus = activeTab === "all" || match.status === activeTab;
+    const matchesSearch =
+      match.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      match.skills.some((skill) =>
+        skill.toLowerCase().includes(searchQuery.toLowerCase()),
+      ) ||
+      match.location.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesStatus && matchesSearch;
+  });
 
   const tabs = [
     { id: "all", label: "All Matches", count: SAMPLE_MATCHES.length },
-    { id: "pending", label: "Pending", count: SAMPLE_MATCHES.filter(m => m.status === "pending").length },
-    { id: "accepted", label: "Accepted", count: SAMPLE_MATCHES.filter(m => m.status === "accepted").length },
-    { id: "completed", label: "Completed", count: SAMPLE_MATCHES.filter(m => m.status === "completed").length }
-  ]
+    {
+      id: "pending",
+      label: "Pending",
+      count: SAMPLE_MATCHES.filter((m) => m.status === "pending").length,
+    },
+    {
+      id: "accepted",
+      label: "Accepted",
+      count: SAMPLE_MATCHES.filter((m) => m.status === "accepted").length,
+    },
+    {
+      id: "completed",
+      label: "Completed",
+      count: SAMPLE_MATCHES.filter((m) => m.status === "completed").length,
+    },
+  ];
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
@@ -152,7 +170,10 @@ export default function Matches() {
               onClick={() => setActiveTab(tab.id as Match["status"] | "all")}
               className="rounded-full"
             >
-              {tab.label} <Badge variant="secondary" className="ml-2">{tab.count}</Badge>
+              {tab.label}{" "}
+              <Badge variant="secondary" className="ml-2">
+                {tab.count}
+              </Badge>
             </Button>
           ))}
         </div>
@@ -160,7 +181,10 @@ export default function Matches() {
         {/* Matches Grid */}
         <div className="grid gap-6">
           {filteredMatches.map((match) => (
-            <Card key={match.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <Card
+              key={match.id}
+              className="overflow-hidden hover:shadow-lg transition-shadow duration-300"
+            >
               <div className="p-6">
                 <div className="flex items-start gap-6">
                   {/* Profile Image */}
@@ -179,9 +203,12 @@ export default function Matches() {
                     <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-4">
                       <div>
                         <div className="flex items-center gap-3">
-                          <h3 className="text-xl font-semibold text-gray-900">{match.name}</h3>
+                          <h3 className="text-xl font-semibold text-gray-900">
+                            {match.name}
+                          </h3>
                           <Badge className={getStatusColor(match.status)}>
-                            {match.status.charAt(0).toUpperCase() + match.status.slice(1)}
+                            {match.status.charAt(0).toUpperCase() +
+                              match.status.slice(1)}
                           </Badge>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
@@ -239,7 +266,10 @@ export default function Matches() {
                         Send Message
                       </Button>
                       {match.status === "accepted" && (
-                        <Button variant="outline" className="flex-1 md:flex-none">
+                        <Button
+                          variant="outline"
+                          className="flex-1 md:flex-none"
+                        >
                           Schedule Meeting
                         </Button>
                       )}
@@ -254,7 +284,12 @@ export default function Matches() {
           {filteredMatches.length === 0 && (
             <div className="text-center py-12 bg-white rounded-xl">
               <div className="text-gray-500 mb-4">No matches found</div>
-              <Button onClick={() => { setActiveTab("all"); setSearchQuery("") }}>
+              <Button
+                onClick={() => {
+                  setActiveTab("all");
+                  setSearchQuery("");
+                }}
+              >
                 Clear Filters
               </Button>
             </div>
@@ -262,19 +297,5 @@ export default function Matches() {
         </div>
       </div>
     </div>
-  )
+  );
 }
-<<<<<<< HEAD
-=======
-=======
-export default function Matches() {
-  return (
-    <div>
-      <h1 className="text-3xl font-semibold text-gray-900 mb-6">Your Matches</h1>
-      {/* Add matches content here */}
-    </div>
-  )
-}
-
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366

@@ -154,6 +154,8 @@ export default function JobAnalytics() {
   };
 
   const handleDownloadCSV = () => {
+    if (!selectedJob) return;
+
     downloadCSV([selectedJob, ...similarJobs], 'recommended_jobs.csv');
   };
 

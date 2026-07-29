@@ -1,77 +1,93 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Play, Clock, Eye, ThumbsUp, Plus, Filter, Upload, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import Image from "next/image"
+import { useState } from "react";
+import {
+  Play,
+  Clock,
+  Eye,
+  ThumbsUp,
+  Plus,
+  Filter,
+  Upload,
+  Search,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
 
 type Video = {
-  id: string
-  title: string
-  thumbnail: string
-  duration: string
-  views: number
-  likes: number
-  date: string
-  category: string
-  description: string
-}
+  id: string;
+  title: string;
+  thumbnail: string;
+  duration: string;
+  views: number;
+  likes: number;
+  date: string;
+  category: string;
+  description: string;
+};
 
 const SAMPLE_VIDEOS: Video[] = [
   {
     id: "1",
     title: "Introduction to React Hooks",
-    description: "Learn the basics of React Hooks and how to use them effectively in your applications.",
+    description:
+      "Learn the basics of React Hooks and how to use them effectively in your applications.",
     thumbnail: "/thumbnails/react-hooks.jpg",
     duration: "15:30",
     views: 1234,
     likes: 89,
     date: "2 days ago",
-    category: "Programming"
+    category: "Programming",
   },
   {
     id: "2",
     title: "Advanced UI Design Principles",
-    description: "Master the principles of modern UI design and create beautiful user interfaces.",
+    description:
+      "Master the principles of modern UI design and create beautiful user interfaces.",
     thumbnail: "/thumbnails/ui-design.jpg",
     duration: "22:45",
     views: 856,
     likes: 67,
     date: "1 week ago",
-    category: "Design"
+    category: "Design",
   },
   {
     id: "3",
     title: "Machine Learning Basics",
-    description: "Get started with machine learning concepts and practical implementations.",
+    description:
+      "Get started with machine learning concepts and practical implementations.",
     thumbnail: "/thumbnails/ml-basics.jpg",
     duration: "18:20",
     views: 2341,
     likes: 156,
     date: "3 days ago",
-    category: "Data Science"
-  }
-]
+    category: "Data Science",
+  },
+];
 
 export default function Videos() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all")
-  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const categories = ["all", "Programming", "Design", "Data Science", "Business"]
+  const categories = [
+    "all",
+    "Programming",
+    "Design",
+    "Data Science",
+    "Business",
+  ];
 
   const filteredVideos = SAMPLE_VIDEOS.filter((video) => {
-    const matchesCategory = selectedCategory === "all" || video.category === selectedCategory
-    const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      video.description.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesCategory && matchesSearch
-  })
+    const matchesCategory =
+      selectedCategory === "all" || video.category === selectedCategory;
+    const matchesSearch =
+      video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      video.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
@@ -79,7 +95,10 @@ export default function Videos() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Your Videos</h1>
-          <Button size="lg" className="bg-gradient-to-r from-primary to-primary/90 text-white shadow-lg hover:shadow-xl transition-all duration-300">
+          <Button
+            size="lg"
+            className="bg-gradient-to-r from-primary to-primary/90 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+          >
             <Upload className="w-4 h-4 mr-2" />
             Upload New Video
           </Button>
@@ -103,7 +122,9 @@ export default function Videos() {
               {categories.map((category) => (
                 <Button
                   key={category}
-                  variant={selectedCategory === category ? "default" : "outline"}
+                  variant={
+                    selectedCategory === category ? "default" : "outline"
+                  }
                   onClick={() => setSelectedCategory(category)}
                   className="whitespace-nowrap rounded-full"
                 >
@@ -117,7 +138,10 @@ export default function Videos() {
         {/* Video Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredVideos.map((video) => (
-            <Card key={video.id} className="overflow-hidden hover:shadow-lg transition-all duration-300">
+            <Card
+              key={video.id}
+              className="overflow-hidden hover:shadow-lg transition-all duration-300"
+            >
               {/* Thumbnail */}
               <div className="relative aspect-video group">
                 <Image
@@ -127,14 +151,21 @@ export default function Videos() {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Button variant="secondary" size="lg" className="rounded-full">
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    className="rounded-full"
+                  >
                     <Play className="w-6 h-6" />
                   </Button>
                 </div>
                 <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/70 text-white text-sm rounded-md">
                   {video.duration}
                 </div>
-                <Badge className="absolute top-2 right-2 bg-primary/90" variant="default">
+                <Badge
+                  className="absolute top-2 right-2 bg-primary/90"
+                  variant="default"
+                >
                   {video.category}
                 </Badge>
               </div>
@@ -183,7 +214,9 @@ export default function Videos() {
           <Card className="p-12 text-center">
             <div className="max-w-md mx-auto">
               <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">No videos found</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                No videos found
+              </h3>
               <p className="text-gray-600 mb-6">
                 {searchQuery || selectedCategory !== "all"
                   ? "Try adjusting your search or filters"
@@ -194,8 +227,8 @@ export default function Videos() {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      setSearchQuery("")
-                      setSelectedCategory("all")
+                      setSearchQuery("");
+                      setSelectedCategory("all");
                     }}
                   >
                     Clear Filters
@@ -211,19 +244,5 @@ export default function Videos() {
         )}
       </div>
     </div>
-  )
+  );
 }
-<<<<<<< HEAD
-=======
-=======
-export default function Videos() {
-  return (
-    <div>
-      <h1 className="text-3xl font-semibold text-gray-900 mb-6">My Videos</h1>
-      {/* Add videos content here */}
-    </div>
-  )
-}
-
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366

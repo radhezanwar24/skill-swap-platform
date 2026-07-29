@@ -3,6 +3,28 @@ import { writeFile } from 'fs/promises';
 import path from 'path';
 import { chromium } from 'playwright';
 
+type ScrapedJob = {
+    title: string;
+    company: string;
+    location: string;
+    link: string;
+    datePosted: string;
+};
+
+type LinkedInApiJob = {
+    title: string;
+    companyDetails?: {
+        companyName?: string;
+    };
+    formattedLocation?: string;
+    description?: string;
+    applyUrl?: string;
+};
+
+type LinkedInApiResponse = {
+    elements?: LinkedInApiJob[];
+};
+
 async function getLinkedInAccessToken() {
     const clientId = process.env.LINKEDIN_CLIENT_ID;
     const clientSecret = process.env.LINKEDIN_CLIENT_SECRET;
@@ -64,8 +86,8 @@ export async function POST(req: Request) {
             await page.waitForTimeout(2000);
 
             // Scrape job data
-            const jobsData = await page.evaluate(() => {
-                const jobs = [];
+            const jobsData = await page.evaluate<ScrapedJob[]>(() => {
+                const jobs: ScrapedJob[] = [];
                 const jobCards = document.querySelectorAll('.jobs-search__results-list > li');
 
                 jobCards.forEach(card => {
@@ -150,10 +172,10 @@ export async function POST(req: Request) {
                     throw new Error('LinkedIn API request failed');
                 }
 
-                const jobsData = await searchResponse.json();
+                const jobsData = await searchResponse.json() as LinkedInApiResponse;
                 
                 // Transform LinkedIn API response to our format
-                const formattedJobs = jobsData.elements.map((job: any) => ({
+                const formattedJobs = (jobsData.elements ?? []).map((job) => ({
                     title: job.title,
                     company: job.companyDetails?.companyName || 'Unknown Company',
                     location: job.formattedLocation || 'Remote',

@@ -300,7 +300,4 @@ export default function Messenger() {
     </div>
   )
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366

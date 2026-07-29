@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
 "use client";
 
 import Header from "@/components/Header";
@@ -14,14 +10,10 @@ import { useState } from "react";
 import { Send, MessageSquare } from "lucide-react";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// Initialize Gemini AI
-const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [chatMessages, setChatMessages] = useState([]);
+  const [chatMessages, setChatMessages] = useState<{ sender: string; text: string }[]>([]);
 
   // Handle sending a message
   const handleSendMessage = async () => {
@@ -32,6 +24,15 @@ export default function Home() {
     setInput("");
 
     try {
+      const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+
+      if (!apiKey) {
+        throw new Error("Missing NEXT_PUBLIC_GEMINI_API_KEY");
+      }
+
+      const genAI = new GoogleGenerativeAI(apiKey);
+      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
       setChatMessages((prevMessages) => [
         ...prevMessages,
         { sender: "bot", text: "..." },
@@ -57,19 +58,6 @@ export default function Home() {
     }
   };
 
-<<<<<<< HEAD
-=======
-=======
-import Header from "@/components/Header"
-import Hero from "@/components/Hero"
-import FeaturePreview from "@/components/FeaturePreview"
-import Testimonials from "@/components/Testimonials"
-import CallToAction from "@/components/CallToAction"
-import Footer from "@/components/Footer"
-
-export default function Home() {
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
   return (
     <>
       <Header />
@@ -78,10 +66,6 @@ export default function Home() {
         <FeaturePreview />
         <Testimonials />
         <CallToAction />
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
 
         {/* Chatbot */}
         <div className="fixed bottom-4 right-4">
@@ -156,16 +140,4 @@ export default function Home() {
       <Footer />
     </>
   );
-<<<<<<< HEAD
 }
-=======
-}
-=======
-      </main>
-      <Footer />
-    </>
-  )
-}
-
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366

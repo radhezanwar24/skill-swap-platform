@@ -1,27 +1,23 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Trophy, Star, Gift, Award, Crown, Target, Zap } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { useState } from "react";
+import { Trophy, Star, Gift, Award, Crown, Target, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 type Achievement = {
-  id: string
-  title: string
-  description: string
-  icon: JSX.Element
-  progress: number
-  total: number
-  reward: string
-  completed: boolean
-  color: string
-}
+  id: string;
+  title: string;
+  description: string;
+  icon: JSX.Element;
+  progress: number;
+  total: number;
+  reward: string;
+  completed: boolean;
+  color: string;
+};
 
 const ACHIEVEMENTS: Achievement[] = [
   {
@@ -33,7 +29,7 @@ const ACHIEVEMENTS: Achievement[] = [
     total: 50,
     reward: "Gold Badge + 1000 Points",
     completed: false,
-    color: "from-yellow-500 to-amber-600"
+    color: "from-yellow-500 to-amber-600",
   },
   {
     id: "2",
@@ -44,7 +40,7 @@ const ACHIEVEMENTS: Achievement[] = [
     total: 100,
     reward: "Premium Status + 2000 Points",
     completed: false,
-    color: "from-blue-500 to-blue-600"
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "3",
@@ -55,48 +51,52 @@ const ACHIEVEMENTS: Achievement[] = [
     total: 5,
     reward: "Special Badge + 500 Points",
     completed: true,
-    color: "from-purple-500 to-purple-600"
-  }
-]
+    color: "from-purple-500 to-purple-600",
+  },
+];
 
-const CURRENT_POINTS = 2450
-const NEXT_REWARD = 3000
+const CURRENT_POINTS = 2450;
+const NEXT_REWARD = 3000;
 
 const RECENT_ACTIVITIES = [
-  { 
+  {
     action: "Completed a skill swap",
     points: 100,
     date: "2 hours ago",
-    icon: <Zap className="w-5 h-5 text-yellow-500" />
+    icon: <Zap className="w-5 h-5 text-yellow-500" />,
   },
-  { 
+  {
     action: "Received 5-star review",
     points: 50,
     date: "1 day ago",
-    icon: <Star className="w-5 h-5 text-blue-500" />
+    icon: <Star className="w-5 h-5 text-blue-500" />,
   },
-  { 
+  {
     action: "Achievement unlocked",
     points: 200,
     date: "3 days ago",
-    icon: <Trophy className="w-5 h-5 text-purple-500" />
+    icon: <Trophy className="w-5 h-5 text-purple-500" />,
   },
-  { 
+  {
     action: "Weekly bonus",
     points: 100,
     date: "1 week ago",
-    icon: <Gift className="w-5 h-5 text-green-500" />
-  }
-]
+    icon: <Gift className="w-5 h-5 text-green-500" />,
+  },
+];
 
 export default function Rewards() {
-  const [selectedTab, setSelectedTab] = useState<"achievements" | "points">("achievements")
+  const [selectedTab, setSelectedTab] = useState<"achievements" | "points">(
+    "achievements",
+  );
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Rewards & Achievements</h1>
+          <h1 className="text-3xl font-bold text-gray-900">
+            Rewards & Achievements
+          </h1>
           <div className="flex gap-4">
             <Button
               variant={selectedTab === "achievements" ? "default" : "outline"}
@@ -128,7 +128,9 @@ export default function Rewards() {
               >
                 <div className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className={`p-4 rounded-xl bg-gradient-to-br ${achievement.color} text-white`}>
+                    <div
+                      className={`p-4 rounded-xl bg-gradient-to-br ${achievement.color} text-white`}
+                    >
                       {achievement.icon}
                     </div>
                     <div className="flex-grow">
@@ -139,14 +141,22 @@ export default function Rewards() {
                               {achievement.title}
                             </h3>
                             {achievement.completed && (
-                              <Badge variant="success" className="bg-green-100 text-green-800">
+                              <Badge
+                                variant="success"
+                                className="bg-green-100 text-green-800"
+                              >
                                 Completed
                               </Badge>
                             )}
                           </div>
-                          <p className="text-gray-600">{achievement.description}</p>
+                          <p className="text-gray-600">
+                            {achievement.description}
+                          </p>
                         </div>
-                        <Badge variant="outline" className="text-primary border-primary">
+                        <Badge
+                          variant="outline"
+                          className="text-primary border-primary"
+                        >
                           {achievement.reward}
                         </Badge>
                       </div>
@@ -158,9 +168,13 @@ export default function Rewards() {
                           </span>
                         </div>
                         <Progress
-                          value={(achievement.progress / achievement.total) * 100}
+                          value={
+                            (achievement.progress / achievement.total) * 100
+                          }
                           className={`h-2 ${
-                            achievement.completed ? "bg-green-100" : "bg-gray-100"
+                            achievement.completed
+                              ? "bg-green-100"
+                              : "bg-gray-100"
                           }`}
                         />
                       </div>
@@ -179,7 +193,9 @@ export default function Rewards() {
                   <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-4">
                     <Star className="w-10 h-10 text-primary" />
                   </div>
-                  <h2 className="text-4xl font-bold text-primary mb-2">{CURRENT_POINTS}</h2>
+                  <h2 className="text-4xl font-bold text-primary mb-2">
+                    {CURRENT_POINTS}
+                  </h2>
                   <p className="text-gray-600">Total Points Earned</p>
                 </div>
 
@@ -200,17 +216,23 @@ export default function Rewards() {
                   <Card className="p-6 text-center bg-gradient-to-br from-primary/5 to-primary/10">
                     <Gift className="w-8 h-8 text-primary mx-auto mb-2" />
                     <div className="text-2xl font-bold text-gray-900">250</div>
-                    <div className="text-sm text-gray-600">Points this week</div>
+                    <div className="text-sm text-gray-600">
+                      Points this week
+                    </div>
                   </Card>
                   <Card className="p-6 text-center bg-gradient-to-br from-yellow-50 to-yellow-100">
                     <Award className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
                     <div className="text-2xl font-bold text-gray-900">5</div>
-                    <div className="text-sm text-gray-600">Achievements Unlocked</div>
+                    <div className="text-sm text-gray-600">
+                      Achievements Unlocked
+                    </div>
                   </Card>
                   <Card className="p-6 text-center bg-gradient-to-br from-green-50 to-green-100">
                     <Target className="w-8 h-8 text-green-500 mx-auto mb-2" />
                     <div className="text-2xl font-bold text-gray-900">550</div>
-                    <div className="text-sm text-gray-600">Points to next reward</div>
+                    <div className="text-sm text-gray-600">
+                      Points to next reward
+                    </div>
                   </Card>
                 </div>
               </div>
@@ -231,12 +253,18 @@ export default function Rewards() {
                           {activity.icon}
                         </div>
                         <div>
-                          <div className="font-medium text-gray-900">{activity.action}</div>
-                          <div className="text-sm text-gray-500">{activity.date}</div>
+                          <div className="font-medium text-gray-900">
+                            {activity.action}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {activity.date}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="text-lg font-semibold text-primary">+{activity.points}</div>
+                        <div className="text-lg font-semibold text-primary">
+                          +{activity.points}
+                        </div>
                         <Star className="w-4 h-4 text-yellow-400" />
                       </div>
                     </div>
@@ -248,19 +276,5 @@ export default function Rewards() {
         )}
       </div>
     </div>
-  )
+  );
 }
-<<<<<<< HEAD
-=======
-=======
-export default function Rewards() {
-  return (
-    <div>
-      <h1 className="text-3xl font-semibold text-gray-900 mb-6">Your Rewards</h1>
-      {/* Add rewards content here */}
-    </div>
-  )
-}
-
->>>>>>> 1b14ea9998ea7722dd0f5ac506b49d382ad11435
->>>>>>> 0bad6bd6b6cdcb5906b6966559d8e5deda0ed366
